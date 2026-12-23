@@ -6,10 +6,12 @@
 <meta name="robots" content="noindex, nofollow">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%2314110b'/%3E%3Cpath d='M8 7h16v4l-8 15h-5l8-14H8z' fill='%23ffb547'/%3E%3C/svg%3E">
 <title>SECTEUR 7 — Defense Protocol</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Rajdhani:wght@500;600;700&family=Share+Tech+Mono&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
 <style>
+/* polices livrées avec le jeu (lib/polices/) : Poki bloque les adresses extérieures */
+@font-face{font-family:'Rajdhani';font-weight:500;font-display:swap;src:url(lib/polices/rajdhani-500.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:'Rajdhani';font-weight:600;font-display:swap;src:url(lib/polices/rajdhani-600.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:'Rajdhani';font-weight:700;font-display:swap;src:url(lib/polices/rajdhani-700.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:'Share Tech Mono';font-weight:400;font-display:swap;src:url(lib/polices/share-tech-mono.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
 :root{--acc:#ffb547;--acc2:#ff6a3d;--txt:#ece6d9;--dim:rgba(236,230,217,.55);--red:#ff3b3b;--cyan:#5ee7ff;--blue:#5cb8ff}
 *{box-sizing:border-box;margin:0;padding:0}
 html,body{width:100%;height:100%;overflow:hidden;background:#000;font-family:'Rajdhani',system-ui,sans-serif;color:var(--txt);user-select:none;-webkit-user-select:none}
@@ -361,7 +363,7 @@ const MOTIFS = [
   [/^\+(\d+) VIE$/, '+$1 HEALTH'], [/^OBJECTIF ACCOMPLI \+(\d+)$/, 'OBJECTIVE COMPLETE +$1'], [/^GÉNÉRATEUR (\d+)\/(\d+)$/, 'GENERATOR $1/$2'], [/^GÉNÉRATEURS (.+)$/, 'GENERATORS $1'], [/^INTÉGRITÉ DU RELAIS (.+)$/, 'RELAY INTEGRITY $1'],
   [/^TENIR LA POSITION : (.+)$/, 'HOLD THE POSITION: $1'], [/^CACHES DE RAVITAILLEMENT (.+)$/, 'SUPPLY CACHES $1'], [/^BLINDAGE DU COMMANDANT (.+)$/, 'COMMANDER ARMOR $1'], [/^CANTINES FOUILLÉES (.+)$/, 'FOOTLOCKERS SEARCHED $1'], [/^CANTINE VIDE : (\d+) À FOUILLER$/, 'EMPTY FOOTLOCKER: $1 LEFT'],
   [/^CIBLE DÉTRUITE (.+)$/, 'TARGET DESTROYED $1'], [/^CIBLES DÉTRUITES (.+)$/, 'TARGETS DESTROYED $1'], [/^EXPLOSION DANS (.+)$/, 'EXPLOSION IN $1'], [/^SPHÈRES DÉTRUITES (.+)$/, 'SPHERES DESTROYED $1'],
-  [/^VAGUE (\d+)$/, 'WAVE $1'], [/^(\d+) HOSTILES DICO_EN APPROCHE$/, '$1 HOSTILES INCOMING'], [/^BONUS DE VAGUE \+(\d+)$/, 'WAVE BONUS +$1'],
+  [/^VAGUE (\d+)$/, 'WAVE $1'], [/^(\d+) HOSTILES EN APPROCHE$/, '$1 HOSTILES INCOMING'], [/^BONUS DE VAGUE \+(\d+)$/, 'WAVE BONUS +$1'],
 ];
 const TOUCHE_E = TACTILE ? (LANGUE === 'fr' ? 'UTILISER' : 'USE') : '[E]';
 const OUBLIS = new Set();   // textes restés en français : lus par tests/langue.py
@@ -435,8 +437,23 @@ montrer(true);
 
 </script>
 <script type="importmap">
-{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"}}
+{"imports":{"three":"./lib/three-0.160.0/three.module.min.js","three/addons/":"./lib/three-0.160.0/jsm/"}}
 </script>
+<link rel="modulepreload" href="./lib/three-0.160.0/jsm/environments/RoomEnvironment.js">
+<link rel="modulepreload" href="./lib/three-0.160.0/jsm/geometries/RoundedBoxGeometry.js">
+<link rel="modulepreload" href="./lib/three-0.160.0/jsm/loaders/GLTFLoader.js">
+<link rel="modulepreload" href="./lib/three-0.160.0/jsm/postprocessing/EffectComposer.js">
+<link rel="modulepreload" href="./lib/three-0.160.0/jsm/postprocessing/MaskPass.js">
+<link rel="modulepreload" href="./lib/three-0.160.0/jsm/postprocessing/OutputPass.js">
+<link rel="modulepreload" href="./lib/three-0.160.0/jsm/postprocessing/Pass.js">
+<link rel="modulepreload" href="./lib/three-0.160.0/jsm/postprocessing/RenderPass.js">
+<link rel="modulepreload" href="./lib/three-0.160.0/jsm/postprocessing/ShaderPass.js">
+<link rel="modulepreload" href="./lib/three-0.160.0/jsm/postprocessing/UnrealBloomPass.js">
+<link rel="modulepreload" href="./lib/three-0.160.0/jsm/shaders/CopyShader.js">
+<link rel="modulepreload" href="./lib/three-0.160.0/jsm/shaders/LuminosityHighPassShader.js">
+<link rel="modulepreload" href="./lib/three-0.160.0/jsm/shaders/OutputShader.js">
+<link rel="modulepreload" href="./lib/three-0.160.0/jsm/utils/BufferGeometryUtils.js">
+<link rel="modulepreload" href="./lib/three-0.160.0/three.module.min.js">
 <script type="module">
 import * as THREE from 'three';
 import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
@@ -4270,7 +4287,7 @@ function collapseCrate(c, from, force) {
   const keep = Math.min(1, (c.M.pal ? 26 : 70) / Math.max(1, left.length)); for (const i of left) detach(c, i, from, force, Math.random() < keep);
   const p = c.mesh.position; for (const it of c.M.items) { versMonde(c, _fp.set(...it.c)).multiplyScalar(c.s).add(p); _fv.subVectors(_fp, from).normalize().multiplyScalar(force * .5); _fv.x += rand(-.6, .6); _fv.y += rand(0, 1.2); _fv.z += rand(-.6, .6); if (!it.geo) { it.geo = it.g.clone(); it.geo.translate(-it.c[0], -it.c[1], -it.c[2]); } spawnPiece(it.geo, CONT_MAT[c.key], _fp, c.s, _fv, 28, it.s[1] / 2 * c.s, 1, c.mesh.quaternion); }
   if (c.inner) c.mesh.remove(c.inner); dropDecals(c);
-  dust(p, tB.set(0, 1, 0), c.M.pal ? 5 : 12, [.55, .45, .32]); SFX.crateBreak(p); makeNoise(p, 18, false); if (!c.M.pal && Math.random() < .3) spawnPickup(Math.random() < .5 || c.key === 'mil' ? 'ammo' : 'health', tC.set(p.x, 0, p.z)); dropAbove(c);
+  dust(p, tB.set(0, 1, 0), c.M.pal ? 5 : 12, [.55, .45, .32]); SFX.crateBreak(p); makeNoise(p, 18, false); dropAbove(c);
 }
 /** Les caisses posées dessus perdent leur appui. */
 function dropAbove(c) {
